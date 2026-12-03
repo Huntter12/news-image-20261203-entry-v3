@@ -84,177 +84,98 @@ def draw_lines(d, lines, x, y, f, fill, leading):
 
 # ---------------------------------------------------------------- data
 # headline/deck text is the display copy; stories.md is the fact record.
+# Each entry is one dict on one line: scene, number, tag, place, badge,
+# headline, deck, (why for leads), source.
 LEADS = [
-    dict(n=1, place="BEIJING", tag="SUMMIT", badge="CONFIRMED",
-         headline="Kim rolls into Beijing by armoured train",
-         deck="First state visit to China in 15 years. Kim meets Xi "
-              "Jinping, who pledges stronger ties.",
-         why="Pyongyang's closest ally, in person.",
-         source="KCNA · Reuters", scene="train"),
-    dict(n=2, place="OMAHA", tag="OBITUARY", badge="CONFIRMED",
-         headline="Warren Buffett dies aged 96",
-         deck="The legendary investor led Berkshire Hathaway for six "
-              "decades. Tributes pour in worldwide.",
-         why="The greatest investor of his age.",
-         source="Berkshire Hathaway · Reuters", scene="ledger"),
-    dict(n=3, place="ALEUTIAN ISLANDS", tag="QUAKE", badge="CONFIRMED",
-         headline="M7.5 quake shakes Alaska's Aleutians",
-         deck="A magnitude 7.5 earthquake strikes near the Aleutian "
-              "Islands. A tsunami warning is issued.",
-         why="A Pacific warning, watched closely.",
-         source="USGS · Reuters", scene="quake"),
+    dict(scene="train", n=1, tag="SUMMIT", place="BEIJING", badge="CONFIRMED", headline="Kim rolls into Beijing by armoured train", deck="First state visit to China in 15 years. Kim meets Xi Jinping, who pledges stronger ties.", why="Pyongyang's closest ally, in person.", source="KCNA · Reuters"),
+    dict(scene="ledger", n=2, tag="OBITUARY", place="OMAHA", badge="CONFIRMED", headline="Warren Buffett dies aged 96", deck="The legendary investor led Berkshire Hathaway for six decades. Tributes pour in worldwide.", why="The greatest investor of his age.", source="Berkshire Hathaway · Reuters"),
+    dict(scene="quake", n=3, tag="QUAKE", place="ALEUTIAN ISLANDS", badge="CONFIRMED", headline="M7.5 quake shakes Alaska's Aleutians", deck="A magnitude 7.5 earthquake strikes near the Aleutian Islands. A tsunami warning is issued.", why="A Pacific warning, watched closely.", source="USGS · Reuters"),
 ]
 
 BRIEFS = [
-    dict(n=4, place="LEBANON", tag="WAR CRIMES", badge="REPORTED",
-         headline="UN finds war-crimes grounds",
-         deck="UN cites reasonable grounds of war crimes in Lebanon.",
-         source="UN · Reuters", scene="un"),
-    dict(n=5, place="MAURITANIA", tag="DISASTER", badge="CONFIRMED",
-         headline="224 migrants dead in boat capsize",
-         deck="At least 224 dead after a boat capsizes off Mauritania.",
-         source="Reuters · AP", scene="boat"),
-    dict(n=6, place="KYIV", tag="WAR", badge="REPORTED",
-         headline="Strikes damage envoy's residence",
-         deck="Russian strikes hit Kyiv and damage the envoy's residence.",
-         source="Reuters · BBC", scene="kyiv"),
-    dict(n=7, place="LONDON", tag="OBITUARY", badge="CONFIRMED",
-         headline="Michael Caine, 93, dies",
-         deck="The British screen legend dies aged 93.",
-         source="BBC · Reuters", scene="reel"),
-    dict(n=8, place="WASHINGTON", tag="POLITICS", badge="CONFIRMED",
-         headline="House forces out Epstein files",
-         deck="The House votes 419–4 to force release of more files.",
-         source="AP · Reuters", scene="capitol"),
-    dict(n=9, place="TEHRAN", tag="WAR", badge="REPORTED",
-         headline="Iran used Starlink in attacks",
-         deck="Post reports Iran used Starlink in attacks on US forces.",
-         source="Washington Post", scene="satellite"),
-    dict(n=10, place="NEW DELHI", tag="POLITICS", badge="CONFIRMED",
-         headline="Lok Sabha passes Delimitation Bill",
-         deck="Passed by 363 votes: 850 seats, a 33% quota for women.",
-         source="Reuters · The Hindu", scene="parliament"),
-    dict(n=11, place="HORMUZ", tag="ENERGY", badge="REPORTED",
-         headline="Brent tops $96 as Hormuz fears grow",
-         deck="Brent climbs above $96 as Hormuz shipping fears grow.",
-         source="Reuters", scene="derrick"),
-    dict(n=12, place="CALIFORNIA", tag="WEATHER", badge="REPORTED",
-         headline="Storm threatens Southern California",
-         deck="A powerful storm brings flash-flood fears to SoCal.",
-         source="NWS · AP", scene="storm"),
-    dict(n=13, place="INDIA", tag="CRICKET", badge="CONFIRMED",
-         headline="India–NZ Test drawn; series 0–0",
-         deck="The Test ends in a draw; the series stands at 0–0.",
-         source="Reuters · ESPNcricinfo", scene="cricket"),
-    dict(n=14, place="GAZA", tag="WAR", badge="REPORTED",
-         headline="Two MSF staff killed in Gaza strike",
-         deck="A strike hits a Gaza clinic, killing two MSF workers.",
-         source="MSF · Reuters", scene="clinic"),
-    dict(n=15, place="WEST BANK", tag="WAR", badge="REPORTED",
-         headline="Settlers torch West Bank churches",
-         deck="Israeli settlers set fire to churches in the West Bank.",
-         source="Reuters · AP", scene="church"),
-    dict(n=16, place="BOTSWANA", tag="WILDLIFE", badge="CONFIRMED",
-         headline="41 elephants die in Kalahari",
-         deck="At least 41 die in the Kalahari; water shortage suspected.",
-         source="BBC", scene="elephant"),
-    dict(n=17, place="LA PAZ", tag="PROTEST", badge="REPORTED",
-         headline="Tear gas fired at La Paz drivers",
-         deck="Police fire tear gas on day three of a transport strike.",
-         source="AP", scene="protest"),
-    dict(n=18, place="PARIS", tag="ECONOMY", badge="CONFIRMED",
-         headline="French poverty highest since 1996",
-         deck="Poverty in metropolitan France hits its highest since 1996.",
-         source="Reuters · INSEE", scene="paris"),
-    dict(n=19, place="TOKYO", tag="ECONOMY", badge="CONFIRMED",
-         headline="Japan services hit six-month low",
-         deck="Japan's services PMI eases to 50.9, a six-month low.",
-         source="Reuters · S&P Global", scene="tokyo"),
-    dict(n=20, place="BRUSSELS", tag="ECONOMY", badge="CONFIRMED",
-         headline="Eurozone jobless rate rises to 6.6%",
-         deck="The eurozone jobless rate rises to 6.6% in October.",
-         source="Eurostat · Reuters", scene="eustars"),
-    dict(n=21, place="NEW YORK", tag="AID", badge="REPORTED",
-         headline="US threatens UN food agency funds",
-         deck="The US threatens to withhold funds from a UN food agency.",
-         source="Reuters", scene="food"),
-    dict(n=22, place="NICOSIA", tag="EUROPE", badge="CONFIRMED",
-         headline="Cyprus approved for Schengen",
-         deck="The EU approves Greek Cyprus joining the Schengen area.",
-         source="Reuters", scene="passport"),
-    dict(n=23, place="BANGLADESH", tag="CRICKET", badge="CONFIRMED",
-         headline="S. Africa win ODI by six wickets",
-         deck="South Africa beat Bangladesh by six wickets in the 1st ODI.",
-         source="ESPNcricinfo · Reuters", scene="odi"),
+    dict(scene="un", n=4, tag="WAR CRIMES", place="LEBANON", badge="REPORTED", headline="UN finds war-crimes grounds", deck="UN cites reasonable grounds of war crimes in Lebanon.", source="UN · Reuters"),
+    dict(scene="boat", n=5, tag="DISASTER", place="MAURITANIA", badge="CONFIRMED", headline="224 migrants dead in boat capsize", deck="At least 224 dead after a boat capsizes off Mauritania.", source="Reuters · AP"),
+    dict(scene="kyiv", n=6, tag="WAR", place="KYIV", badge="REPORTED", headline="Strikes damage envoy's residence", deck="Russian strikes hit Kyiv and damage the envoy's residence.", source="Reuters · BBC"),
+    dict(scene="reel", n=7, tag="OBITUARY", place="LONDON", badge="CONFIRMED", headline="Michael Caine, 93, dies", deck="The British screen legend dies aged 93.", source="BBC · Reuters"),
+    dict(scene="capitol", n=8, tag="POLITICS", place="WASHINGTON", badge="CONFIRMED", headline="House forces out Epstein files", deck="The House votes 419–4 to force release of more files.", source="AP · Reuters"),
+    dict(scene="satellite", n=9, tag="WAR", place="TEHRAN", badge="REPORTED", headline="Iran used Starlink in attacks", deck="Post reports Iran used Starlink in attacks on US forces.", source="Washington Post"),
+    dict(scene="parliament", n=10, tag="POLITICS", place="NEW DELHI", badge="CONFIRMED", headline="Lok Sabha passes Delimitation Bill", deck="Passed by 363 votes: 850 seats, a 33% quota for women.", source="Reuters · The Hindu"),
+    dict(scene="derrick", n=11, tag="ENERGY", place="HORMUZ", badge="REPORTED", headline="Brent tops $96 as Hormuz fears grow", deck="Brent climbs above $96 as Hormuz shipping fears grow.", source="Reuters"),
+    dict(scene="storm", n=12, tag="WEATHER", place="CALIFORNIA", badge="REPORTED", headline="Storm threatens Southern California", deck="A powerful storm brings flash-flood fears to SoCal.", source="NWS · AP"),
+    dict(scene="cricket", n=13, tag="CRICKET", place="INDIA", badge="CONFIRMED", headline="India–NZ Test drawn; series 0–0", deck="The Test ends in a draw; the series stands at 0–0.", source="Reuters · ESPNcricinfo"),
+    dict(scene="clinic", n=14, tag="WAR", place="GAZA", badge="REPORTED", headline="Two MSF staff killed in Gaza strike", deck="A strike hits a Gaza clinic, killing two MSF workers.", source="MSF · Reuters"),
+    dict(scene="church", n=15, tag="WAR", place="WEST BANK", badge="REPORTED", headline="Settlers torch West Bank churches", deck="Israeli settlers set fire to churches in the West Bank.", source="Reuters · AP"),
+    dict(scene="elephant", n=16, tag="WILDLIFE", place="BOTSWANA", badge="CONFIRMED", headline="41 elephants die in Kalahari", deck="At least 41 die in the Kalahari; water shortage suspected.", source="BBC"),
+    dict(scene="protest", n=17, tag="PROTEST", place="LA PAZ", badge="REPORTED", headline="Tear gas fired at La Paz drivers", deck="Police fire tear gas on day three of a transport strike.", source="AP"),
+    dict(scene="paris", n=18, tag="ECONOMY", place="PARIS", badge="CONFIRMED", headline="French poverty highest since 1996", deck="Poverty in metropolitan France hits its highest since 1996.", source="Reuters · INSEE"),
+    dict(scene="tokyo", n=19, tag="ECONOMY", place="TOKYO", badge="CONFIRMED", headline="Japan services hit six-month low", deck="Japan's services PMI eases to 50.9, a six-month low.", source="Reuters · S&P Global"),
+    dict(scene="eustars", n=20, tag="ECONOMY", place="BRUSSELS", badge="CONFIRMED", headline="Eurozone jobless rate rises to 6.6%", deck="The eurozone jobless rate rises to 6.6% in October.", source="Eurostat · Reuters"),
+    dict(scene="food", n=21, tag="AID", place="NEW YORK", badge="REPORTED", headline="US threatens UN food agency funds", deck="The US threatens to withhold funds from a UN food agency.", source="Reuters"),
+    dict(scene="passport", n=22, tag="EUROPE", place="NICOSIA", badge="CONFIRMED", headline="Cyprus approved for Schengen", deck="The EU approves Greek Cyprus joining the Schengen area.", source="Reuters"),
+    dict(scene="odi", n=23, tag="CRICKET", place="BANGLADESH", badge="CONFIRMED", headline="S. Africa win ODI by six wickets", deck="South Africa beat Bangladesh by six wickets in the 1st ODI.", source="ESPNcricinfo · Reuters"),
 ]
 
 ONE_LINERS = [
-    ("BARCELONA", "Blaze kills 4", "AP"),
-    ("FALKLANDS", "Tribunal rejects Argentina's bid to halt UK-led oil drilling", "Reuters"),
-    ("BERLIN", "Germany vows continued Ukraine support", "Reuters"),
-    ("CLIMATE", "November first month over 2°C above pre-industrial levels", "Copernicus · BBC"),
-    ("LONDON", "BBC launches independent review of Israel-Palestine coverage", "BBC"),
-    ("VILNIUS", "Lithuania stations troops at Kaliningrad border", "Reuters"),
-    ("KYIV", "Ukraine appeals for air defences; 60 Patriot interceptors await US approval", "Reuters"),
-    ("CALIFORNIA", "California sues Kalshi over illegal sports betting", "Reuters"),
-    ("WASHINGTON", "Trump urges Congress to approve a $1.5tn military budget", "Reuters"),
-    ("BEIRUT", "Rebuilding Lebanon to cost over $11bn, minister says", "Reuters"),
-    ("FRANCE", "Assad aide Bassam Hassan extradited from Lebanon over chemical-attack case", "AFP"),
-    ("JERUSALEM", "Jerusalem bread wins UNESCO heritage status for Palestine", "UNESCO · AFP"),
-    ("KYIV", "Jet drones kill 25 across Ukraine; German embassy and National Opera hit", "BBC · Washington Post"),
-    ("KHARKIV", "Bus-station strike kills 6 and wounds 12", "AP"),
-    ("JERUSALEM", "Eisenkot close to forming a new government, ousting Netanyahu", "AP"),
-    ("CAPE TOWN", "122 bodies found in funeral-parlour fraud probe", "BBC"),
-    ("CONGO", "Ebola vaccine trial begins", "AP"),
-    ("KUWAIT", "Army inquiry: drone that killed 6 US soldiers evaded defences", "AP"),
-    ("WARSAW", "Poland urges NATO to down Russian missiles before they land", "AP"),
-    ("WASHINGTON", "Senate passes Epstein bill, sending it to Trump", "AP"),
-    ("WASHINGTON", "Supreme Court splits on assault-weapons bans", "AP"),
-    ("WASHINGTON", "Nvidia's Huang grilled for 12 hours; lawmakers frustrated", "AP"),
-    ("SCOTTSDALE", "MLB locks out players in salary-cap fight", "AP"),
-    ("ARABIAN SEA", "EU force boards suspected Russian 'shadow fleet' tanker", "BBC"),
-    ("ASUNCIÓN", "Paraguay's ex-first lady charged over bank collapse", "BBC"),
-    ("SANTIAGO", "Chile frees French athletes over geoglyph photo", "BBC"),
-    ("BANGKOK", "Thai traditional dress joins UNESCO heritage list", "UNESCO"),
-    ("TAMBOV", "Kindergarten hit in Russian strike", "Reuters"),
+    dict(place="BARCELONA", head="Blaze kills 4", src="AP"),
+    dict(place="FALKLANDS", head="Tribunal rejects Argentina's bid to halt UK-led oil drilling", src="Reuters"),
+    dict(place="BERLIN", head="Germany vows continued Ukraine support", src="Reuters"),
+    dict(place="CLIMATE", head="November first month over 2°C above pre-industrial levels", src="Copernicus · BBC"),
+    dict(place="LONDON", head="BBC launches independent review of Israel-Palestine coverage", src="BBC"),
+    dict(place="VILNIUS", head="Lithuania stations troops at Kaliningrad border", src="Reuters"),
+    dict(place="KYIV", head="Ukraine appeals for air defences; 60 Patriot interceptors await US approval", src="Reuters"),
+    dict(place="CALIFORNIA", head="California sues Kalshi over illegal sports betting", src="Reuters"),
+    dict(place="WASHINGTON", head="Trump urges Congress to approve a $1.5tn military budget", src="Reuters"),
+    dict(place="BEIRUT", head="Rebuilding Lebanon to cost over $11bn, minister says", src="Reuters"),
+    dict(place="FRANCE", head="Assad aide Bassam Hassan extradited from Lebanon over chemical-attack case", src="AFP"),
+    dict(place="JERUSALEM", head="Jerusalem bread wins UNESCO heritage status for Palestine", src="UNESCO · AFP"),
+    dict(place="KYIV", head="Jet drones kill 25 across Ukraine; German embassy and National Opera hit", src="BBC · Washington Post"),
+    dict(place="KHARKIV", head="Bus-station strike kills 6 and wounds 12", src="AP"),
+    dict(place="JERUSALEM", head="Eisenkot close to forming a new government, ousting Netanyahu", src="AP"),
+    dict(place="CAPE TOWN", head="122 bodies found in funeral-parlour fraud probe", src="BBC"),
+    dict(place="CONGO", head="Ebola vaccine trial begins", src="AP"),
+    dict(place="KUWAIT", head="Army inquiry: drone that killed 6 US soldiers evaded defences", src="AP"),
+    dict(place="WARSAW", head="Poland urges NATO to down Russian missiles before they land", src="AP"),
+    dict(place="WASHINGTON", head="Senate passes Epstein bill, sending it to Trump", src="AP"),
+    dict(place="WASHINGTON", head="Supreme Court splits on assault-weapons bans", src="AP"),
+    dict(place="WASHINGTON", head="Nvidia's Huang grilled for 12 hours; lawmakers frustrated", src="AP"),
+    dict(place="SCOTTSDALE", head="MLB locks out players in salary-cap fight", src="AP"),
+    dict(place="ARABIAN SEA", head="EU force boards suspected Russian 'shadow fleet' tanker", src="BBC"),
+    dict(place="ASUNCIÓN", head="Paraguay's ex-first lady charged over bank collapse", src="BBC"),
+    dict(place="SANTIAGO", head="Chile frees French athletes over geoglyph photo", src="BBC"),
+    dict(place="BANGKOK", head="Thai traditional dress joins UNESCO heritage list", src="UNESCO"),
+    dict(place="TAMBOV", head="Kindergarten hit in Russian strike", src="Reuters"),
 ]
 
+# regions as (count, name, chip colour); counts must sum to the story total.
 REGIONS = [
-    ("EAST ASIA", 2, (31, 78, 121)),
-    ("N. AMERICA", 11, (15, 118, 110)),
-    ("S. AMERICA", 3, (109, 40, 217)),
-    ("MIDDLE EAST", 10, (164, 31, 34)),
-    ("EUROPE", 16, (37, 99, 235)),
-    ("S. & C. ASIA", 2, (146, 64, 14)),
-    ("AFRICA", 4, (21, 128, 61)),
-    ("OCEANIA", 1, (79, 70, 229)),
-    ("SE ASIA", 1, (0, 130, 130)),
-    ("GLOBAL", 1, (87, 83, 78)),
+    (2, "EAST ASIA", (31, 78, 121)),
+    (11, "N. AMERICA", (15, 118, 110)),
+    (3, "S. AMERICA", (109, 40, 217)),
+    (10, "MIDDLE EAST", (164, 31, 34)),
+    (16, "EUROPE", (37, 99, 235)),
+    (2, "S. & C. ASIA", (146, 64, 14)),
+    (4, "AFRICA", (21, 128, 61)),
+    (1, "OCEANIA", (79, 70, 229)),
+    (1, "SE ASIA", (0, 130, 130)),
+    (1, "GLOBAL", (87, 83, 78)),
 ]
 
+# numbers strip as (label, figure); each figure ties to a pictured story.
 STATS = [
-    ("96", "WARREN BUFFETT'S AGE"),
-    ("7.5", "MAGNITUDE, ALEUTIAN QUAKE"),
-    ("224", "MIGRANTS DEAD OFF MAURITANIA"),
-    ("363", "VOTES FOR DELIMITATION BILL"),
-    ("$96+", "BRENT CRUDE, ABOVE"),
-    ("419", "VOTES TO FORCE EPSTEIN FILES"),
+    ("WARREN BUFFETT'S AGE", "96"),
+    ("MAGNITUDE, ALEUTIAN QUAKE", "7.5"),
+    ("MIGRANTS DEAD OFF MAURITANIA", "224"),
+    ("VOTES FOR DELIMITATION BILL", "363"),
+    ("BRENT CRUDE, ABOVE", "$96+"),
+    ("VOTES TO FORCE EPSTEIN FILES", "419"),
 ]
 
 DATE_CHECK = [
-    ("Not today's news: ", "Estonia closed its Russia border (1 Dec); "
-     "the M6.8 Mexico quake (30 Nov); the Myanmar school-bus crash "
-     "(29 Nov); the Wallis Annenberg crossing opening (2 Dec); the US "
-     "House energy bill (1 Dec); the French bank cyberattack (1 Dec)."),
-    ("Correction: ", "the Iran–Starlink report is the Washington Post's, "
-     "citing US officials. The Epstein bill forces release; the files "
-     "are not yet public."),
-    ("Still to come: ", "the tsunami all-clear; the Epstein files' "
-     "timetable; the Beijing schedule."),
-    ("Badges: ", "CONFIRMED = official count or several outlets · "
-     "REPORTED = a named outlet."),
+    dict(lead="Not today's news: ", body="Estonia closed its Russia border (1 Dec); the M6.8 Mexico quake (30 Nov); the Myanmar school-bus crash (29 Nov); the Wallis Annenberg crossing opening (2 Dec); the US House energy bill (1 Dec); the French bank cyberattack (1 Dec)."),
+    dict(lead="Correction: ", body="the Iran–Starlink report is the Washington Post's, citing US officials. The Epstein bill forces release; the files are not yet public."),
+    dict(lead="Still to come: ", body="the tsunami all-clear; the Epstein files' timetable; the Beijing schedule."),
+    dict(lead="Badges: ", body="CONFIRMED = official count or several outlets · REPORTED = a named outlet."),
 ]
-
 # ---------------------------------------------------------------- scenes
 # Every painter draws inside the box (x, y, w, h) and stays inside it.
 
@@ -926,7 +847,7 @@ def render():
               "regions": len(REGIONS),
               "pictured": 3 + len(BRIEFS)}
     assert report["stories"] == 51, report["stories"]
-    assert sum(n for _, n, _ in REGIONS) == 51, "region counts != 51"
+    assert sum(n for n, _, _ in REGIONS) == 51, "region counts != 51"
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
     y = 0
@@ -955,12 +876,12 @@ def render():
     y += 18
     # region chips
     chip_f = F_SANS_B(10)
-    widths = [text_w(chip_f, "%s %d" % (name, n)) + 16 for name, n, _ in REGIONS]
+    widths = [text_w(chip_f, "%s %d" % (name, n)) + 16 for n, name, _ in REGIONS]
     total = sum(widths) + 6 * (len(REGIONS) - 1)
     assert total <= CW, "region chips too wide: %d" % total
     report["chips_total_px"] = total
     cx = MARGIN + (CW - total) / 2
-    for (name, n, col), wdt in zip(REGIONS, widths):
+    for (n, name, col), wdt in zip(REGIONS, widths):
         d.rounded_rectangle([cx, y, cx + wdt, y + 16], radius=8, fill=col)
         d.text((cx + 8, y + 1), "%s %d" % (name, n), font=chip_f,
                fill=(255, 255, 255))
@@ -977,7 +898,7 @@ def render():
     # stats strip
     d.rectangle([MARGIN, y, W - MARGIN, y + 27], fill=NAVY)
     cell = CW / len(STATS)
-    for i, (num, label) in enumerate(STATS):
+    for i, (label, num) in enumerate(STATS):
         x0 = MARGIN + i * cell
         nf = F_SANS_B(16)
         d.text((x0 + (cell - text_w(nf, num)) / 2, y + 1), num, font=nf,
@@ -1011,11 +932,12 @@ def render():
     ol_b = F_SANS_B(10)
     ol_r = F_SANS(10)
     col_w = (CW - 20) // 2
-    for i, (place, head, _src) in enumerate(ONE_LINERS):
+    for i, item in enumerate(ONE_LINERS):
         row, col = divmod(i, 2)
         ox = MARGIN + col * (col_w + 20)
         oy = y + row * 11.5
-        pre = "%d %s — " % (24 + i, place)
+        pre = "%d %s — " % (24 + i, item["place"])
+        head = item["head"]
         assert text_w(ol_b, pre) + text_w(ol_r, head) <= col_w, (
             "one-liner %d too wide: %r" % (24 + i, head))
         d.text((ox, oy), pre, font=ol_b, fill=RED)
@@ -1035,7 +957,8 @@ def render():
     cy = y + 20
     bf = F_SANS_B(10)
     tf2 = F_SANS(10)
-    for lead, body in DATE_CHECK:
+    for item in DATE_CHECK:
+        lead, body = item["lead"], item["body"]
         # wrap with the lead measured in its bold font, so the drawn
         # first line (bold lead + regular rest) never overflows
         words = body.split(" ")
